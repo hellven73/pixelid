@@ -1,0 +1,20 @@
+project_id = "pixelid"
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/?callback=1"]
+jwt_expiry = 900
+enable_signup = true
+minimum_password_length = 7
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+[auth.mfa]
+max_enrolled_factors = 5
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+[functions.pixelid-account-action]
+# This function validates every bearer with getUser and a session-aware RPC.
+verify_jwt = false
