@@ -1,7 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
-const allowed = (Deno.env.get("PIXELID_ALLOWED_ORIGINS") || "https://pixelid-account.heapedankle2.chatgpt.site,https://pixelos-william.heapedankle2.chatgpt.site,https://hellven73.github.io")
-  .split(",")
-  .filter(Boolean);
+const allowed = ["https://hellven73.github.io"];
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "";
   const headers: Record<string, string> = {

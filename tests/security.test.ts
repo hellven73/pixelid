@@ -69,3 +69,8 @@ describe("redirect and username validation", () => {
     ).toThrow(/HTTPS/);
   });
 });
+
+it("uses the production GitHub confirmation callback", async () => {
+  const {pixelIDCallback} = await import("../src/deployment");
+  expect(pixelIDCallback).toBe("https://hellven73.github.io/pixelid/?callback=1");
+});

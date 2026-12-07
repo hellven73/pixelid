@@ -1,7 +1,7 @@
 project_id = "pixelid"
 [auth]
-site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173/?callback=1"]
+site_url = "https://hellven73.github.io/pixelid/"
+additional_redirect_urls = ["https://hellven73.github.io/pixelid/", "https://hellven73.github.io/pixelid/?callback=1"]
 jwt_expiry = 900
 enable_signup = true
 minimum_password_length = 7

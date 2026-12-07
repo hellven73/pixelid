@@ -1,4 +1,4 @@
-import {deployment} from "./deployment";
+import {deployment, pixelIDCallback} from "./deployment";
 import { createClient } from "@supabase/supabase-js";
 const url = import.meta.env.VITE_SUPABASE_URL || deployment.url;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || deployment.publishableKey;
@@ -31,8 +31,7 @@ export function check<T extends { error: unknown }>(result: T): T {
   if (result.error) throw result.error;
   return result;
 }
-export const callback = () =>
-  location.origin + location.pathname + "?callback=1";
+export const callback = () => pixelIDCallback;
 export async function accountAction(
   action: string,
   payload: Record<string, unknown> = {},
